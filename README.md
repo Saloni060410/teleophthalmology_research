@@ -24,13 +24,21 @@ A case is `New` until it is answered, then `Prescribed` or `Call for exam`.
 | `server/`, `api/` | The backend (`/api`): sign-in, patients, cases, photo files |
 | `db/schema.sql` | The database (PostgreSQL, schema `tele`) |
 | `pipeline/`, `training/`, `results/` | The photo check in Python, the model training code and its results |
+| `excel/` | The five clinical sheets. The app does not open them; see below |
 
 Data files the app reads: `web/data/diagnosis-rules.json` (complaints to possible diagnoses, and the Rx and advice
 phrases), `web/data/phrases.json` (quick phrases), `pipeline/rules_config.json` (photo check thresholds).
 `web/ai/eye-check-1.onnx` is a third-party open-source picture model (ConvNeXt-Tiny) used for the photo suggestion;
 its training data and accuracy are not documented.
 
-No patient data and no image dataset is kept in this repository.
+### The Excel sheets
+
+The app reads the JSON copies in `web/data/`, so editing a sheet changes nothing on the site until the JSON is updated.
+`DDX.xlsx` and the three word-list sheets match those copies. The prescriptions and advice for 13 diagnoses in
+`diagnosis-rules.json` do **not** come from `RX.xlsx`, which holds one test row. An ophthalmologist must check them.
+
+No patient data and no image dataset is kept in this repository. To train or test the model, put the SLID images in
+`datasets/` (git ignores that folder). SLID comes from https://github.com/xumingyu-hub/SLID and states no licence.
 
 ## Run it on a computer
 
