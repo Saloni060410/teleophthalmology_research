@@ -57,6 +57,8 @@ The camera works only on `localhost` or over HTTPS.
 
 ## Deploy (Vercel)
 
+The live site is https://teleopthamalogy-service.vercel.app. Every push to `main` deploys it.
+
 `vercel.json` builds `dist/` and serves `api/index.js`. Set `DATABASE_URL` (a pooled connection string) and
 `APP_SECRET` in the Vercel project. Run `npm run db:setup` once against the same database.
 
